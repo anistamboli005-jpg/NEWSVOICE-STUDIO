@@ -6,3 +6,4 @@ Flask-WTF
 email-validator
 
 gunicorn
+gunicorn
