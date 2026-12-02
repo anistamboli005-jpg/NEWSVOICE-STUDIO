@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | NEWSVOICE STUDIO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-page">
+
+<div class="auth-card">
+    <a href="/" class="auth-logo">🎙 NEWSVOICE <span>STUDIO</span></a>
+
+    <h1>Welcome Back</h1>
+    <p class="auth-description">Login to continue creating news audio.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('login') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter your password" required>
+
+        <button type="submit" class="auth-submit">Customer Login</button>
+    </form>
+
+    <div class="auth-switch">
+        Don't have an account?
+        <a href="{{ url_for('signup') }}">Create Account</a>
+    </div>
+
+    <div class="admin-login-option">
+        <p>Administrator?</p>
+        <a href="{{ url_for('admin_login') }}" class="auth-submit">
+            Admin Login
+        </a>
+    </div>
+
+    <a href="/" class="back-home">← Back to Home</a>
+</div>
+
+</body>
+</html>

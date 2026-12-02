@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEWSVOICE STUDIO | AI News Voice Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<nav class="dashboard-nav">
+
+    <a href="/dashboard" class="auth-logo">
+        NEWSVOICE <span>STUDIO</span>
+    </a>
+
+    <div>
+        <span class="credit-label">
+            Free Credits: {{ current_user.free_credits }}/7
+        </span>
+
+        <a href="/dashboard" class="back-home">
+            Dashboard
+        </a>
+    </div>
+
+</nav>
+
+
+<main class="studio-container">
+
+    <div class="studio-heading">
+
+        <span>AI NEWSROOM</span>
+
+        <h1>News Script Studio</h1>
+
+        <p>
+            Generate professional Marathi news voice audio.
+        </p>
+
+    </div>
+
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% for category, message in messages %}
+
+            <div class="message {{ category }}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endwith %}
+
+
+    <!-- AUDIO RESULT -->
+
+    {% if submitted %}
+
+    <div class="message success">
+        News audio generated successfully!
+    </div>
+
+
+    <div class="workspace-card">
+
+        <h3>Generated News Audio</h3>
+
+        <p>
+            <strong>Language:</strong> {{ language }}
+        </p>
+
+        <p>
+            <strong>Voice:</strong> {{ voice }}
+        </p>
+
+        <p>
+            <strong>Style:</strong> {{ style }}
+        </p>
+
+
+        <p><strong>Your News Script:</strong></p>
+
+        <div class="script-preview">{{ script }}</div>
+
+
+        <div class="audio-result">
+
+            <h3>Listen to Your News Audio</h3>
+
+            <audio controls preload="metadata" style="width: 100%;">
+
+                <source
+                    src="{{ url_for('play_audio', audio_id=audio_id) }}"
+                    type="audio/wav">
+
+                Your browser does not support audio playback.
+
+            </audio>
+
+
+            <a
+                href="{{ url_for('download_audio', audio_id=audio_id) }}"
+                class="primary-button">
+
+                Download Audio
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <a href="{{ url_for('studio') }}" class="primary-button">
+        Create Another Script
+    </a>
+
+
+    {% else %}
+
+
+    <!-- GENERATION FORM -->
+
+    <form method="POST"
+          class="studio-form"
+          id="studioForm">
+
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf_token() }}">
+
+
+        <!-- SETTINGS -->
+
+        <div class="studio-settings">
+
+
+            <!-- LANGUAGE -->
+
+            <div class="setting-card">
+
+                <label for="language">
+                    Select Language
+                </label>
+
+                <select
+                    name="language"
+                    id="language"
+                    required>
+
+                    <option value="Marathi">
+                        Marathi
+                    </option>
+
+                    <option value="Hindi" disabled>
+                        Hindi (Coming Soon)
+                    </option>
+
+                    <option value="English" disabled>
+                        English (Coming Soon)
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- VOICE -->
+
+            <div class="setting-card">
+
+                <label for="voice">
+                    Select Voice
+                </label>
+
+                <select
+                    name="voice"
+                    id="voice"
+                    required>
+
+                    <option value="Female">
+                        Female Voice
+                    </option>
+
+                    <option value="Male" disabled>
+                        Male Voice (Coming Soon)
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- SPEAKING STYLE -->
+
+            <div class="setting-card">
+
+                <label for="style">
+                    News Speaking Style
+                </label>
+
+                <select
+                    name="style"
+                    id="style"
+                    required>
+
+                    <option value="Professional News">
+                        Professional News
+                    </option>
+
+                    <option value="Breaking News">
+                        Breaking News
+                    </option>
+
+                    <option value="Normal News">
+                        Normal News
+                    </option>
+
+                    <option value="Emotional News">
+                        Emotional News
+                    </option>
+
+                    <option value="Urgent News">
+                        Urgent News
+                    </option>
+
+                    <option value="Documentary">
+                        Documentary
+                    </option>
+
+                    <option value="Storytelling">
+                        Storytelling
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- SCRIPT EDITOR -->
+
+        <div class="script-editor">
+
+            <div class="editor-header">
+
+                <h2>Your News Script</h2>
+
+                <span>
+                    Your free credits:
+                    {{ current_user.free_credits }}/7
+                </span>
+
+            </div>
+
+
+            <textarea
+                name="script"
+                id="script"
+                rows="12"
+                maxlength="1000"
+                placeholder="इथे तुमची मराठी बातमी लिहा..."
+                required></textarea>
+
+
+            <p>
+                Maximum 1000 characters.
+            </p>
+
+        </div>
+
+
+        <!-- GENERATE BUTTON -->
+
+        <button
+            type="submit"
+            class="generate-button"
+            id="generateButton">
+
+            Generate News Audio →
+
+        </button>
+
+
+    </form>
+
+
+    {% endif %}
+
+</main>
+
+
+<script src="{{ url_for('static', filename='js/studio.js') }}"></script>
+
+</body>
+</html>

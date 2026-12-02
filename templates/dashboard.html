@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | NEWSVOICE STUDIO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-page">
+
+<nav class="dashboard-nav">
+    <a href="/" class="auth-logo">🎙 NEWSVOICE <span>STUDIO</span></a>
+
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('studio') }}">News Studio</a>
+        <a href="{{ url_for('plans') }}">Subscription / Plans</a>
+
+        <form method="POST" action="{{ url_for('logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="logout-button" type="submit">Logout</button>
+        </form>
+    </div>
+</nav>
+
+<main class="dashboard-container">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="welcome-section">
+        <span class="dashboard-label">YOUR PERSONAL WORKSPACE</span>
+        <h1>Welcome, {{ current_user.username }} 👋</h1>
+        <p>Manage your news voice generation workspace.</p>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+            <span>FREE AUDIO CREDITS</span>
+            <h2>{{ current_user.free_credits }} / 7</h2>
+            <p>Your remaining free generations.</p>
+        </div>
+
+        <div class="dashboard-card">
+            <span>YOUR PLAN</span>
+            <h2>{{ current_user.plan }}</h2>
+            <p>Your current subscription plan.</p>
+        </div>
+
+        <div class="dashboard-card">
+            <span>ACCOUNT STATUS</span>
+            <h2>Active</h2>
+            <p>Your account is ready.</p>
+        </div>
+
+    </div>
+
+    <div class="workspace-card">
+        <h2>🎙 News Script Studio</h2>
+        <p>Create professional AI news voice audio.</p>
+        <a href="{{ url_for('studio') }}" class="primary-button">
+            Open News Script Studio →
+        </a>
+    </div>
+
+    <div class="workspace-card">
+        <h2>💎 Subscription Plans</h2>
+        <p>Upgrade your account for unlimited audio generation.</p>
+        <a href="{{ url_for('plans') }}" class="primary-button">
+            View Subscription Plans →
+        </a>
+    </div>
+
+    <div class="account-details">
+        <h3>Account Details</h3>
+        <p><strong>Username:</strong> {{ current_user.username }}</p>
+        <p><strong>Email:</strong> {{ current_user.email }}</p>
+        <p><strong>Member Since:</strong>
+            {{ current_user.created_at.strftime('%d %b %Y') if current_user.created_at else 'Recently' }}
+        </p>
+    </div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Subscription | NEWSVOICE STUDIO</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=102">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background:
+                radial-gradient(circle at 12% 15%, #963df244, transparent 38%),
+                radial-gradient(circle at 88% 85%, #ff4caa33, transparent 38%),
+                #080812;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            background: linear-gradient(145deg, #1b1628, #100e1b);
+            border: 1px solid #693b72;
+            border-radius: 22px;
+            padding: 38px 32px;
+            text-align: center;
+            box-shadow:
+                0 25px 80px #0009,
+                0 0 35px #963df233;
+        }
+
+        .icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 21px;
+            font-size: 32px;
+            background: linear-gradient(135deg, #f52c91, #9146ff);
+            box-shadow: 0 0 30px #963df255;
+        }
+
+        h1 {
+            font-size: 29px;
+            margin-bottom: 25px;
+            background: linear-gradient(100deg, #ff4caa, #963df2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .current-label {
+            color: #aaaabd;
+            font-size: 14px;
+        }
+
+        .plan {
+            font-size: 29px;
+            font-weight: bold;
+            background: linear-gradient(100deg, #ff4caa, #963df2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 16px 0;
+        }
+
+        .info {
+            color: #d5cce2;
+            line-height: 2;
+            margin: 22px 0;
+            padding: 18px;
+            background: #0c0b16;
+            border: 1px solid #393047;
+            border-radius: 13px;
+        }
+
+        .info strong {
+            color: #ff72b7;
+        }
+
+        .notice {
+            background: linear-gradient(135deg, #291831, #191326);
+            border: 1px solid #693b72;
+            padding: 17px;
+            border-radius: 13px;
+            color: #e5d6ed;
+            line-height: 1.7;
+            margin: 22px 0;
+            font-size: 14px;
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 27px;
+        }
+
+        .links a {
+            display: inline-block;
+            padding: 13px 19px;
+            background: linear-gradient(100deg, #f52c91, #9146ff);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: bold;
+            box-shadow: 0 6px 20px #963df233;
+            transition: .25s;
+        }
+
+        .links a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px #963df266;
+        }
+
+        @media(max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 28px 20px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .links {
+                flex-direction: column;
+            }
+
+            .links a {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="icon">💎</div>
+
+    <h1>My Subscription</h1>
+
+    <p class="current-label">Current Subscription</p>
+
+    <div class="plan">
+        {{ current_plan }}
+    </div>
+
+    <div class="info">
+        <p>
+            Remaining Free Audio Generations:
+            <strong>{{ free_credits }}</strong>
+        </p>
+    </div>
+
+    {% if current_plan == "Free" %}
+
+        <div class="notice">
+            You are currently using the Free Plan.
+            You get 7 free audio generations.
+            Upgrade to a paid plan after payment setup is available.
+        </div>
+
+    {% else %}
+
+        <div class="notice">
+            Your account currently has a paid plan status.
+        </div>
+
+    {% endif %}
+
+    <div class="links">
+        <a href="{{ url_for('plans') }}">View Plans</a>
+        <a href="{{ url_for('studio') }}">Open Studio</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    </div>
+
+</div>
+
+</body>
+</html>

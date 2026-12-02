@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Management | NEWSVOICE STUDIO</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-main: #080812;
+            --bg-card: #151322;
+            --bg-light: #1c192b;
+            --pink: #ff4caa;
+            --purple: #963df2;
+            --text: #f5f1ff;
+            --muted: #a49bb9;
+            --border: #35264b;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 10% 5%, #963df222, transparent 30%),
+                radial-gradient(circle at 90% 20%, #ff4caa18, transparent 28%),
+                var(--bg-main);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        h1 span {
+            background: linear-gradient(100deg, var(--pink), var(--purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        a {
+            color: #ff8bd0;
+            text-decoration: none;
+        }
+
+        .back-link {
+            padding: 11px 17px;
+            border: 1px solid #963df255;
+            border-radius: 10px;
+            background: #963df214;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            background: #963df233;
+            border-color: var(--pink);
+            transform: translateY(-2px);
+        }
+
+        .card {
+            background: linear-gradient(145deg, #191526, #110f1d);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 23px;
+            box-shadow: 0 8px 35px #00000035,
+                        0 0 18px #963df20c;
+        }
+
+        .heading-card {
+            border-left: 4px solid var(--pink);
+        }
+
+        h2 {
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: var(--muted);
+            margin-top: 9px;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        th, td {
+            padding: 16px 13px;
+            text-align: left;
+            border-bottom: 1px solid #352942;
+            font-size: 13px;
+            vertical-align: top;
+        }
+
+        th {
+            color: #ff83c9;
+            background: #21182f;
+            white-space: nowrap;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            color: #e5def2;
+        }
+
+        tbody tr {
+            transition: background 0.25s;
+        }
+
+        tbody tr:hover {
+            background: #963df20d;
+        }
+
+        .script {
+            max-width: 250px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+            color: #c8bddb;
+        }
+
+        .audio-link {
+            display: inline-block;
+            background: linear-gradient(100deg, #f52c91, #9146ff);
+            color: white;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            white-space: nowrap;
+            box-shadow: 0 4px 15px #963df233;
+            transition: 0.3s;
+        }
+
+        .audio-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px #ff4caa55;
+        }
+
+        .delete-btn {
+            padding: 9px 14px;
+            border: 1px solid #ff4caa55;
+            border-radius: 8px;
+            background: #ff4caa18;
+            color: #ff7cbb;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #e52d65;
+            color: white;
+            border-color: #e52d65;
+            box-shadow: 0 4px 15px #e52d6544;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .flash {
+            padding: 14px 17px;
+            border-radius: 10px;
+            background: #963df21c;
+            border: 1px solid #963df255;
+            color: #e4baff;
+            margin-bottom: 17px;
+            font-size: 14px;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            header {
+                align-items: flex-start;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .card {
+                padding: 17px;
+                border-radius: 14px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            .description {
+                font-size: 13px;
+            }
+
+            .back-link {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <header>
+        <h1>NEWSVOICE <span>STUDIO</span></h1>
+
+        <a class="back-link" href="{{ url_for('admin_dashboard') }}">
+            ← Admin Dashboard
+        </a>
+    </header>
+
+    <section class="card heading-card">
+        <h2>Audio Management</h2>
+
+        <p class="description">
+            View generated audio records from all registered users.
+            You can review the script details and delete audio records.
+        </p>
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="card">
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Audio ID</th>
+                        <th>User ID</th>
+                        <th>Username</th>
+                        <th>Script</th>
+                        <th>Language</th>
+                        <th>Voice</th>
+                        <th>Style</th>
+                        <th>Created At</th>
+                        <th>Audio</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for audio in audios %}
+
+                    <tr>
+
+                        <td>#{{ audio.id }}</td>
+
+                        <td>#{{ audio.user_id }}</td>
+
+                        <td>
+                            {{ users.get(audio.user_id, 'Unknown') }}
+                        </td>
+
+                        <td>
+                            <div class="script">
+                                {{ audio.script }}
+                            </div>
+                        </td>
+
+                        <td>{{ audio.language }}</td>
+
+                        <td>{{ audio.voice }}</td>
+
+                        <td>{{ audio.style }}</td>
+
+                        <td>
+                            {{ audio.created_at.strftime('%d-%m-%Y %H:%M') if audio.created_at else '-' }}
+                        </td>
+
+                        <td>
+                            <a
+                                class="audio-link"
+                                href="{{ url_for('admin_play_audio', audio_id=audio.id) }}"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                ▶ Play Audio
+                            </a>
+                        </td>
+
+                        <td>
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('admin_delete_audio', audio_id=audio.id) }}"
+                                onsubmit="return confirm('Are you sure you want to delete this audio?');"
+                            >
+
+                                <input
+                                    type="hidden"
+                                    name="csrf_token"
+                                    value="{{ csrf_token() }}"
+                                >
+
+                                <button
+                                    type="submit"
+                                    class="delete-btn"
+                                >
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="10" class="empty">
+                            No audio records found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

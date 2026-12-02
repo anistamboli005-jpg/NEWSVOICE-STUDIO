@@ -1,0 +1,14 @@
+
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+instance/
+generated/
+
+models/IndicF5/model.safetensors
+
+ai_env/
+venv/
+.venv/

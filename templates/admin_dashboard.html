@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | NEWSVOICE STUDIO</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #080812;
+    color: #ffffff;
+    font-family: Inter, Arial, sans-serif;
+}
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    width: 250px;
+    background: #100d1b;
+    border-right: 1px solid #392342;
+    padding: 28px 18px;
+    flex-shrink: 0;
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 40px;
+    color: #ffffff;
+}
+
+.brand span {
+    background: linear-gradient(100deg, #ff4caa, #963df2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.sidebar-label {
+    color: #9385a8;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 25px 12px 12px;
+}
+
+.side-link {
+    display: block;
+    color: #bcb3ca;
+    text-decoration: none;
+    padding: 14px;
+    margin: 7px 0;
+    border-radius: 10px;
+    transition: .25s;
+    font-size: 14px;
+}
+
+.side-link:hover,
+.side-link.active {
+    color: white;
+    background: linear-gradient(100deg, #f52c91, #9146ff);
+    box-shadow: 0 5px 20px rgba(245, 44, 145, .2);
+}
+
+.logout-btn {
+    width: 100%;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #ff6b9d;
+    text-align: left;
+    padding: 14px;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 10px;
+    transition: .2s;
+}
+
+.logout-btn:hover {
+    background: rgba(255, 76, 170, .12);
+    border-color: #8b315f;
+}
+
+.admin-main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.topbar h1 {
+    margin: 0;
+    font-size: 27px;
+    color: #ffffff;
+}
+
+.topbar p {
+    color: #aaa0b8;
+    margin-top: 8px;
+}
+
+.admin-user {
+    background: #191326;
+    border: 1px solid #493052;
+    padding: 11px 16px;
+    border-radius: 12px;
+    color: #f0d8ff;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    padding: 25px;
+    border-radius: 17px;
+    border: 1px solid #493052;
+    background: linear-gradient(135deg, #1b1429, #11101e);
+    transition: .25s;
+}
+
+.stat-card:hover {
+    border-color: #b23b9a;
+    box-shadow: 0 8px 25px rgba(200, 45, 160, .12);
+    transform: translateY(-3px);
+}
+
+.stat-card.audio {
+    background: linear-gradient(135deg, #291638, #171126);
+    border-color: #66306e;
+}
+
+.stat-card h3 {
+    color: #c5b3d1;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.stat-card h2 {
+    font-size: 38px;
+    margin: 15px 0 5px;
+    background: linear-gradient(100deg, #ff4caa, #a56bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.stat-card p {
+    color: #a59ab2;
+    font-size: 13px;
+}
+
+.panel {
+    background: #110e1c;
+    border: 1px solid #392744;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 25px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.panel-heading h2 {
+    margin: 0;
+    font-size: 19px;
+    color: #ffffff;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+th {
+    text-align: left;
+    color: #b99bc8;
+    font-size: 12px;
+    padding: 15px 12px;
+    border-bottom: 1px solid #493052;
+}
+
+td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #292034;
+    color: #e0d7e8;
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background: rgba(170, 55, 155, .07);
+}
+
+.plan-badge {
+    display: inline-block;
+    background: rgba(150, 61, 242, .16);
+    border: 1px solid rgba(150, 61, 242, .4);
+    color: #d4aaff;
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+.credits {
+    color: #ff70bd;
+    font-weight: bold;
+}
+
+.empty-state {
+    text-align: center;
+    color: #a59ab2;
+    padding: 35px;
+}
+
+.footer {
+    text-align: center;
+    color: #756982;
+    font-size: 12px;
+    padding: 20px;
+}
+
+@media(max-width: 800px) {
+    .admin-layout {
+        display: block;
+    }
+
+    .admin-sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .brand {
+        margin-bottom: 18px;
+    }
+
+    .admin-main {
+        padding: 18px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+<aside class="admin-sidebar">
+
+    <div class="brand">
+        🎙 NEWSVOICE <span>STUDIO</span>
+    </div>
+
+    <div class="sidebar-label">ADMIN MENU</div>
+
+    <a href="{{ url_for('admin_dashboard') }}" class="side-link active">
+        ◈ Dashboard
+    </a>
+
+    <a href="{{ url_for('admin_users') }}" class="side-link">
+        ♙ User Management
+    </a>
+
+    <a href="{{ url_for('admin_audio') }}" class="side-link">
+        🎙 Audio Management
+    </a>
+
+    <a href="{{ url_for('admin_payments') }}" class="side-link">
+        💳 Payment Management
+    </a>
+
+    <a href="{{ url_for('admin_subscriptions') }}" class="side-link">
+        ◇ Subscription Management
+    </a>
+
+    <!-- Separate Admin Subscription Plans Page -->
+    <a href="{{ url_for('admin_plans') }}" class="side-link">
+        ☆ Subscription Plans
+    </a>
+
+    <div class="sidebar-label">ACCOUNT</div>
+
+    <form method="POST" action="{{ url_for('admin_logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="logout-btn">
+            ⇥ Logout
+        </button>
+    </form>
+
+</aside>
+
+<main class="admin-main">
+
+    <header class="topbar">
+        <div>
+            <h1>Admin Dashboard</h1>
+            <p>Welcome back, {{ session.get('admin_username', 'Admin') }} 👋</p>
+        </div>
+
+        <div class="admin-user">
+            🛡 Administrator
+        </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div style="padding:12px;margin-bottom:15px;border-radius:9px;background:#21152b;color:#ff9bd2;border:1px solid #62345c;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <h3>♙ TOTAL REGISTERED USERS</h3>
+            <h2>{{ total_users }}</h2>
+            <p>All registered accounts</p>
+        </div>
+
+        <div class="stat-card audio">
+            <h3>🎙 TOTAL AUDIO GENERATED</h3>
+            <h2>{{ total_audio }}</h2>
+            <p>Total generated audio records</p>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-heading">
+            <h2>♙ Registered Users</h2>
+            <span style="color:#ff70bd;font-size:13px;">
+                {{ users|length }} users shown
+            </span>
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>USERNAME</th>
+                        <th>EMAIL</th>
+                        <th>PLAN</th>
+                        <th>FREE CREDITS</th>
+                        <th>JOINED</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for user in users %}
+
+                    <tr>
+                        <td>#{{ user.id }}</td>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>
+                            <span class="plan-badge">{{ user.plan }}</span>
+                        </td>
+                        <td class="credits">{{ user.free_credits }}</td>
+                        <td>
+                            {{ user.created_at.strftime('%d %b %Y') if user.created_at else 'N/A' }}
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            No users registered yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <div class="footer">
+        © 2026 NEWSVOICE STUDIO · Admin Control Center
+    </div>
+
+</main>
+
+</div>
+
+</body>
+</html>

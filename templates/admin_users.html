@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management | NEWSVOICE STUDIO</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #080812;
+            color: #ffffff;
+            font-family: Inter, Arial, sans-serif;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        h1 {
+            font-size: 25px;
+            color: #ffffff;
+        }
+
+        h1 span {
+            background: linear-gradient(100deg, #ff4caa, #963df2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .back {
+            color: #ff70bd;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .back:hover {
+            color: #c69aff;
+        }
+
+        .card {
+            background: #110e1c;
+            border: 1px solid #392744;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 22px;
+        }
+
+        .card h2 {
+            color: #ffffff;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            min-width: 200px;
+            padding: 13px;
+            border: 1px solid #493052;
+            border-radius: 9px;
+            background: #0d0b16;
+            color: white;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: #ff4caa;
+            box-shadow: 0 0 0 3px rgba(255, 76, 170, .12);
+        }
+
+        input::placeholder {
+            color: #81758f;
+        }
+
+        button {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        .search-btn {
+            background: linear-gradient(100deg, #f52c91, #9146ff);
+        }
+
+        .search-btn:hover {
+            box-shadow: 0 5px 18px rgba(245, 44, 145, .3);
+            transform: translateY(-1px);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #292034;
+            font-size: 13px;
+        }
+
+        th {
+            color: #c69aff;
+            border-bottom-color: #493052;
+        }
+
+        td {
+            color: #e0d7e8;
+        }
+
+        tbody tr:hover {
+            background: rgba(170, 55, 155, .07);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            background: rgba(255, 76, 170, .12);
+            border: 1px solid rgba(255, 76, 170, .3);
+            color: #ff8dc9;
+        }
+
+        .blocked {
+            background: rgba(220, 50, 90, .15);
+            border-color: rgba(220, 50, 90, .4);
+            color: #ff9da8;
+        }
+
+        .block-btn {
+            background: #a7354b;
+        }
+
+        .block-btn:hover {
+            background: #d13c5b;
+        }
+
+        .unblock-btn {
+            background: #197a58;
+        }
+
+        .unblock-btn:hover {
+            background: #209b70;
+        }
+
+        .flash-message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background: #21152b;
+            border: 1px solid #62345c;
+            color: #ff9bd2;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #a59ab2;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            header h1 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <header>
+        <h1>NEWSVOICE <span>STUDIO</span></h1>
+
+        <a class="back" href="{{ url_for('admin_dashboard') }}">
+            ← Admin Dashboard
+        </a>
+    </header>
+
+    <section class="card">
+        <h2>User Management</h2>
+
+        <p style="color:#a59ab2;margin-top:8px;">
+            Search and manage registered customer accounts.
+        </p>
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash-message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="card">
+
+        <form method="GET"
+              action="{{ url_for('admin_users') }}"
+              class="search-form">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search username or email..."
+                value="{{ search }}"
+            >
+
+            <button class="search-btn" type="submit">
+                Search Users
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="card">
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Plan</th>
+                        <th>Free Credits</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for user in users %}
+
+                    <tr>
+                        <td>{{ user.id }}</td>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.plan }}</td>
+                        <td>{{ user.free_credits }}</td>
+
+                        <td>
+                            {% if user.is_blocked %}
+                                <span class="badge blocked">Blocked</span>
+                            {% else %}
+                                <span class="badge">Active</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <form method="POST"
+                                  action="{{ url_for('admin_toggle_user', user_id=user.id) }}">
+
+                                <input
+                                    type="hidden"
+                                    name="csrf_token"
+                                    value="{{ csrf_token() }}"
+                                >
+
+                                {% if user.is_blocked %}
+
+                                    <button class="unblock-btn" type="submit">
+                                        Unblock
+                                    </button>
+
+                                {% else %}
+
+                                    <button class="block-btn" type="submit">
+                                        Block
+                                    </button>
+
+                                {% endif %}
+
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="7" class="empty">
+                            No users found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

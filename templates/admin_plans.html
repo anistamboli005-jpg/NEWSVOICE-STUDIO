@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subscription Plans | NEWSVOICE STUDIO</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #080812;
+    color: #ffffff;
+    font-family: Inter, Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background: #100d1b;
+    border-right: 1px solid #392342;
+    padding: 28px 18px;
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 40px;
+}
+
+.brand span {
+    background: linear-gradient(100deg, #ff4caa, #963df2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.sidebar-label {
+    color: #9385a8;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 25px 12px 12px;
+}
+
+.side-link {
+    display: block;
+    color: #bcb3ca;
+    text-decoration: none;
+    padding: 14px;
+    margin: 7px 0;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: .25s;
+}
+
+.side-link:hover,
+.side-link.active {
+    color: white;
+    background: linear-gradient(100deg, #f52c91, #9146ff);
+    box-shadow: 0 5px 20px rgba(245,44,145,.2);
+}
+
+.logout-btn {
+    width: 100%;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #ff6b9d;
+    text-align: left;
+    padding: 14px;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 10px;
+}
+
+.logout-btn:hover {
+    background: rgba(255,76,170,.12);
+    border-color: #8b315f;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.topbar h1 {
+    font-size: 28px;
+}
+
+.topbar p {
+    color: #aaa0b8;
+    margin-top: 8px;
+}
+
+.admin-badge {
+    background: #191326;
+    border: 1px solid #493052;
+    padding: 11px 16px;
+    border-radius: 12px;
+    color: #f0d8ff;
+}
+
+.intro {
+    background: linear-gradient(135deg, #1b1429, #11101e);
+    border: 1px solid #493052;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.intro h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.intro p {
+    color: #aaa0b8;
+    line-height: 1.7;
+}
+
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.plan-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #1b1429, #110e1c);
+    border: 1px solid #493052;
+    border-radius: 18px;
+    padding: 28px 23px;
+    transition: .25s;
+}
+
+.plan-card:hover {
+    transform: translateY(-5px);
+    border-color: #ff4caa;
+    box-shadow: 0 12px 30px rgba(200,45,160,.15);
+}
+
+.plan-card.featured {
+    border-color: #a34be7;
+    box-shadow: 0 0 25px rgba(150,61,242,.12);
+}
+
+.plan-tag {
+    display: inline-block;
+    background: rgba(255,76,170,.13);
+    border: 1px solid rgba(255,76,170,.35);
+    color: #ff83c6;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.plan-card h2 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.price {
+    font-size: 37px;
+    font-weight: 800;
+    background: linear-gradient(100deg, #ff4caa, #a56bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 7px;
+}
+
+.duration {
+    color: #aaa0b8;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.plan-divider {
+    height: 1px;
+    background: #392744;
+    margin-bottom: 22px;
+}
+
+.feature-list {
+    list-style: none;
+}
+
+.feature-list li {
+    color: #d6c9df;
+    font-size: 14px;
+    padding: 10px 0;
+}
+
+.feature-list li::before {
+    content: "✓";
+    color: #ff70bd;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.plan-note {
+    margin-top: 30px;
+    background: #110e1c;
+    border: 1px solid #392744;
+    border-radius: 14px;
+    padding: 20px;
+    color: #aaa0b8;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.footer {
+    text-align: center;
+    color: #756982;
+    font-size: 12px;
+    padding: 30px 10px;
+}
+
+.flash-message {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 9px;
+    background: #21152b;
+    color: #ff9bd2;
+    border: 1px solid #62345c;
+}
+
+@media(max-width: 1050px) {
+    .plans-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 800px) {
+    .admin-layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .brand {
+        margin-bottom: 18px;
+    }
+
+    .main {
+        padding: 18px;
+    }
+
+    .plans-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+<aside class="sidebar">
+
+    <div class="brand">
+        🎙 NEWSVOICE <span>STUDIO</span>
+    </div>
+
+    <div class="sidebar-label">ADMIN MENU</div>
+
+    <a href="{{ url_for('admin_dashboard') }}" class="side-link">
+        ◈ Dashboard
+    </a>
+
+    <a href="{{ url_for('admin_users') }}" class="side-link">
+        ♙ User Management
+    </a>
+
+    <a href="{{ url_for('admin_audio') }}" class="side-link">
+        🎙 Audio Management
+    </a>
+
+    <a href="{{ url_for('admin_payments') }}" class="side-link">
+        💳 Payment Management
+    </a>
+
+    <a href="{{ url_for('admin_subscriptions') }}" class="side-link">
+        ◇ Subscription Management
+    </a>
+
+    <a href="{{ url_for('admin_plans') }}" class="side-link active">
+        ☆ Subscription Plans
+    </a>
+
+    <div class="sidebar-label">ACCOUNT</div>
+
+    <form method="POST" action="{{ url_for('admin_logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="logout-btn">
+            ⇥ Logout
+        </button>
+    </form>
+
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <div>
+            <h1>Subscription Plans</h1>
+            <p>Manage and view NEWSVOICE STUDIO pricing plans.</p>
+        </div>
+
+        <div class="admin-badge">
+            🛡 Administrator
+        </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash-message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="intro">
+        <h2>☆ Available Subscription Plans</h2>
+        <p>
+            These are the current subscription prices offered to
+            NEWSVOICE STUDIO customers. Paid subscriptions are
+            activated after admin payment verification.
+        </p>
+    </section>
+
+    <section class="plans-grid">
+
+        {% for plan_key, plan in plans.items() %}
+
+        <div class="plan-card {% if plan_key == 'quarterly' %}featured{% endif %}">
+
+            {% if plan_key == 'quarterly' %}
+                <span class="plan-tag">POPULAR PLAN</span>
+            {% elif plan_key == 'yearly' %}
+                <span class="plan-tag">BEST VALUE</span>
+            {% else %}
+                <span class="plan-tag">STARTER PLAN</span>
+            {% endif %}
+
+            <h2>{{ plan.name }}</h2>
+
+            <div class="price">
+                ₹{{ "{:,}".format(plan.price) }}
+            </div>
+
+            <div class="duration">
+                Valid for {{ plan.days }} Days
+            </div>
+
+            <div class="plan-divider"></div>
+
+            <ul class="feature-list">
+                <li>Unlimited audio generations</li>
+                <li>Marathi news audio generation</li>
+                <li>Female AI voice</li>
+                <li>All available news styles</li>
+                <li>{{ plan.days }} days subscription validity</li>
+                <li>Admin verified activation</li>
+            </ul>
+
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+    <div class="plan-note">
+        <strong style="color:#ff83c6;">Important:</strong>
+        Customers receive 7 free audio generations after registration.
+        After free credits are used, a paid subscription is required.
+        Subscription activation happens only after the admin verifies
+        the submitted payment.
+    </div>
+
+    <div class="footer">
+        © 2026 NEWSVOICE STUDIO · Admin Control Center
+    </div>
+
+</main>
+
+</div>
+
+</body>
+</html>

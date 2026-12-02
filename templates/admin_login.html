@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | NEWSVOICE STUDIO</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=101">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            min-height: 100%;
+        }
+
+        body.admin-login-page {
+            min-height: 100vh !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            padding: 25px !important;
+            font-family: 'Inter', Arial, sans-serif !important;
+            color: #ffffff !important;
+            background:
+                radial-gradient(ellipse at 15% 15%, #963df244, transparent 40%),
+                radial-gradient(ellipse at 85% 85%, #ff4caa33, transparent 40%),
+                #080812 !important;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .brand-icon {
+            width: 76px;
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            border-radius: 23px;
+            font-size: 35px;
+            background: linear-gradient(135deg, #f52c91, #9146ff);
+            box-shadow: 0 0 35px #963df277;
+        }
+
+        .brand h1 {
+            font-size: 25px;
+            letter-spacing: 1px;
+            color: white;
+        }
+
+        .brand h1 span {
+            background: linear-gradient(100deg, #ff4caa, #963df2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .brand p {
+            color: #aaaabd;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        .login-card {
+            padding: 38px 32px;
+            border: 1px solid #713b78 !important;
+            border-radius: 22px;
+            background: linear-gradient(145deg, #191326, #100e1b) !important;
+            box-shadow: 0 25px 80px #000b, 0 0 35px #963df233 !important;
+        }
+
+        .security-icon {
+            width: 54px;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #291831;
+            color: #ff72b7;
+            border: 1px solid #963d82;
+            border-radius: 16px;
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+
+        .login-card h2 {
+            font-size: 26px;
+            margin-bottom: 10px;
+            color: #ffffff !important;
+        }
+
+        .subtitle {
+            color: #aaaabd;
+            font-size: 13px;
+            margin-bottom: 27px;
+        }
+
+        .flash-message {
+            padding: 12px;
+            border-radius: 9px;
+            margin-bottom: 17px;
+            font-size: 13px;
+        }
+
+        .flash-message.error {
+            background: #421c2b;
+            color: #ff9ab6;
+            border: 1px solid #71304a;
+        }
+
+        .flash-message.success {
+            background: #123b2c;
+            color: #79e6ad;
+            border: 1px solid #246b4e;
+        }
+
+        .login-card label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 13px;
+            color: #ded9e9 !important;
+        }
+
+        .login-card input:not([type="hidden"]) {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 21px;
+            border: 1px solid #493753 !important;
+            border-radius: 11px;
+            outline: none;
+            background: #0c0b16 !important;
+            color: #ffffff !important;
+            font-size: 14px;
+        }
+
+        .login-card input:focus {
+            border-color: #ff4caa !important;
+            box-shadow: 0 0 0 3px #ff4caa22;
+        }
+
+        .login-card input::placeholder {
+            color: #858094;
+        }
+
+        .login-card button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 11px;
+            color: white !important;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            background: linear-gradient(100deg, #f52c91, #9146ff) !important;
+            box-shadow: 0 8px 25px #963df244;
+            transition: .25s;
+        }
+
+        .login-card button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px #963df266;
+        }
+
+        .secure-note {
+            text-align: center;
+            color: #aaaabd;
+            font-size: 12px;
+            margin-top: 22px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #ff72b7 !important;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .back-link:hover {
+            color: #ffffff !important;
+        }
+
+        @media(max-width: 480px) {
+            .login-card {
+                padding: 28px 22px;
+            }
+
+            .brand h1 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body class="admin-login-page">
+
+    <main class="login-container">
+
+        <div class="brand">
+            <div class="brand-icon">🎙</div>
+            <h1>NEWSVOICE <span>STUDIO</span></h1>
+            <p>AI Powered News Voice Generation Platform</p>
+        </div>
+
+        <section class="login-card">
+
+            <div class="security-icon">🛡</div>
+
+            <h2>Admin Portal</h2>
+
+            <p class="subtitle">
+                Sign in to access your administrator dashboard.
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('admin_login') }}">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <label for="username">Admin Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter admin username"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="password">Admin Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter admin password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit">Secure Login →</button>
+
+            </form>
+
+            <div class="secure-note">
+                🔒 Protected Administrator Access
+            </div>
+
+        </section>
+
+        <a href="/" class="back-link">
+            ← Back to NEWSVOICE STUDIO
+        </a>
+
+    </main>
+
+</body>
+</html>

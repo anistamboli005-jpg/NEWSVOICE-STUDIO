@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPI Payment Management | NEWSVOICE STUDIO</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-main: #080812;
+            --bg-card: #151322;
+            --pink: #ff4caa;
+            --purple: #963df2;
+            --text: #f5f1ff;
+            --muted: #a49bb9;
+            --border: #35264b;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 10% 5%, #963df222, transparent 30%),
+                radial-gradient(circle at 90% 20%, #ff4caa18, transparent 28%),
+                var(--bg-main);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        h1 {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        h1 span {
+            background: linear-gradient(100deg, #ff4caa, #963df2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        a {
+            color: #ff8bd0;
+            text-decoration: none;
+        }
+
+        .back-link {
+            padding: 11px 17px;
+            border: 1px solid #963df255;
+            border-radius: 10px;
+            background: #963df214;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            background: #963df233;
+            border-color: var(--pink);
+            transform: translateY(-2px);
+        }
+
+        .card {
+            background: linear-gradient(145deg, #191526, #110f1d);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 23px;
+            box-shadow: 0 8px 35px #00000035,
+                        0 0 18px #963df20c;
+        }
+
+        .heading-card {
+            border-left: 4px solid var(--pink);
+        }
+
+        h2 {
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .warning {
+            color: #ffd47d;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        th, td {
+            padding: 16px 13px;
+            text-align: left;
+            border-bottom: 1px solid #352942;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        th {
+            color: #ff83c9;
+            background: #21182f;
+            white-space: nowrap;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            color: #e5def2;
+        }
+
+        tbody tr {
+            transition: background 0.25s;
+        }
+
+        tbody tr:hover {
+            background: #963df20d;
+        }
+
+        td small {
+            display: inline-block;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .pending {
+            background: #ffd47d18;
+            color: #ffd47d;
+            border: 1px solid #ffd47d44;
+        }
+
+        .approved {
+            background: #2ecc7118;
+            color: #65e6a0;
+            border: 1px solid #2ecc7144;
+        }
+
+        .rejected {
+            background: #ff4caa18;
+            color: #ff83ae;
+            border: 1px solid #ff4caa44;
+        }
+
+        .proof {
+            display: inline-block;
+            margin-bottom: 5px;
+            color: #ff83c9;
+            padding: 8px 11px;
+            border-radius: 8px;
+            background: #963df21c;
+            border: 1px solid #963df244;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .proof:hover {
+            background: #963df244;
+            border-color: var(--pink);
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 10px 13px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .approve {
+            background: linear-gradient(100deg, #e92e91, #963df2);
+            box-shadow: 0 4px 12px #963df233;
+        }
+
+        .approve:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px #ff4caa55;
+        }
+
+        .reject {
+            background: #ff4caa18;
+            border: 1px solid #ff4caa66;
+            color: #ff83ae;
+        }
+
+        .reject:hover {
+            background: #e52d65;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .flash {
+            padding: 14px 17px;
+            border-radius: 10px;
+            background: #963df21c;
+            border: 1px solid #963df255;
+            color: #e4baff;
+            margin-bottom: 17px;
+            font-size: 14px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: var(--muted);
+        }
+
+        .reviewed {
+            color: #c9b6e7;
+            font-size: 12px;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            header {
+                align-items: flex-start;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .card {
+                padding: 17px;
+                border-radius: 14px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            .back-link {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <header>
+        <h1>NEWSVOICE <span>STUDIO</span></h1>
+
+        <a class="back-link" href="{{ url_for('admin_dashboard') }}">
+            ← Admin Dashboard
+        </a>
+    </header>
+
+    <section class="card heading-card">
+        <h2>UPI Payment Management</h2>
+
+        <p class="warning" style="margin-top:12px;">
+            Verify every transaction in your actual bank or UPI app
+            before approving. A screenshot or UTR alone is not proof.
+        </p>
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="card">
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Payment ID</th>
+                        <th>User</th>
+                        <th>Plan</th>
+                        <th>Amount</th>
+                        <th>UTR Number</th>
+                        <th>Proof</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for payment in payments %}
+
+                    <tr>
+
+                        <td>#{{ payment.id }}</td>
+
+                        <td>
+                            {{ payment.user.username }}<br>
+                            <small>{{ payment.user.email }}</small>
+                        </td>
+
+                        <td>{{ payment.plan_key }}</td>
+
+                        <td>₹{{ payment.amount }}</td>
+
+                        <td>{{ payment.utr_number }}</td>
+
+                        <td>
+                            {% if payment.screenshot_filename %}
+                                <a class="proof"
+                                   href="{{ url_for('admin_payment_proof', payment_id=payment.id) }}"
+                                   target="_blank"
+                                   rel="noopener">
+                                    View Screenshot
+                                </a>
+                            {% else %}
+                                <span style="color:#a49bb9;">Not uploaded</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if payment.status == "Pending" %}
+                                <span class="status pending">Pending</span>
+                            {% elif payment.status == "Approved" %}
+                                <span class="status approved">Approved</span>
+                            {% else %}
+                                <span class="status rejected">Rejected</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+
+                            {% if payment.status == "Pending" %}
+
+                            <div class="actions">
+
+                                <form method="POST"
+                                      action="{{ url_for('admin_payment_action', payment_id=payment.id) }}"
+                                      onsubmit="return confirm('Have you verified this payment in your bank or UPI app?');">
+
+                                    <input
+                                        type="hidden"
+                                        name="csrf_token"
+                                        value="{{ csrf_token() }}"
+                                    >
+
+                                    <input
+                                        type="hidden"
+                                        name="action"
+                                        value="approve"
+                                    >
+
+                                    <button class="approve" type="submit">
+                                        Approve
+                                    </button>
+
+                                </form>
+
+                                <form method="POST"
+                                      action="{{ url_for('admin_payment_action', payment_id=payment.id) }}"
+                                      onsubmit="return confirm('Reject this payment request?');">
+
+                                    <input
+                                        type="hidden"
+                                        name="csrf_token"
+                                        value="{{ csrf_token() }}"
+                                    >
+
+                                    <input
+                                        type="hidden"
+                                        name="action"
+                                        value="reject"
+                                    >
+
+                                    <button class="reject" type="submit">
+                                        Reject
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                            {% else %}
+
+                                <span class="reviewed">
+                                    Reviewed: {{ payment.reviewed_by or "Admin" }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="8" class="empty">
+                            No payment requests found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>
