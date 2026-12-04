@@ -1,9 +1,13 @@
-
 Flask
 Flask-SQLAlchemy
 Flask-Login
 Flask-WTF
 email-validator
-
 gunicorn
 python-dotenv
+numpy
+soundfile
+torch
+torchaudio
+safetensors
+f5-tts
